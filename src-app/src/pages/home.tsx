@@ -494,7 +494,7 @@ export default function Home() {
           </div>
           
           <div className="flex justify-center gap-8 mb-12">
-            <a href="https://facebook.com" target="_blank" rel="noreferrer" className="bg-white text-black p-4 border-4 border-black shadow-[6px_6px_0_hsl(var(--secondary))] hover:bg-black hover:text-white hover:border-white transition-colors transform rotate-6">
+            <a href="https://www.facebook.com/MarkRendaRealEstate/" target="_blank" rel="noreferrer" className="bg-white text-black p-4 border-4 border-black shadow-[6px_6px_0_hsl(var(--secondary))] hover:bg-black hover:text-white hover:border-white transition-colors transform rotate-6">
               <Facebook size={32} />
               <span className="sr-only">Facebook</span>
             </a>
@@ -503,6 +503,20 @@ export default function Home() {
           <p className="font-stencil font-bold text-gray-400 text-lg">
             &copy; {new Date().getFullYear()} Mark Renda. All Rights Reserved. No BS.
           </p>
+
+          <div className="mt-10 pt-8 border-t-2 border-dashed border-gray-700">
+            <p className="font-stencil text-gray-500 text-sm tracking-wide">
+              Powered by{" "}
+              <a
+                href="https://ladmedia.co"
+                target="_blank"
+                rel="noreferrer"
+                className="text-white font-bold underline decoration-primary decoration-2 underline-offset-4 hover:text-primary transition-colors"
+              >
+                LAD MEDIA
+              </a>
+            </p>
+          </div>
         </div>
       </footer>
     </div>
