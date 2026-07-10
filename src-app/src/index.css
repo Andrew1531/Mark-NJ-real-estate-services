@@ -1,10 +1,9 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Permanent+Marker&family=Special+Elite&family=Space+Grotesk:wght@300..700&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 @plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:is(.dark *));
-
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
 
 @theme inline {
   --color-background: hsl(var(--background));
@@ -12,10 +11,6 @@
   --color-border: hsl(var(--border));
   --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));
-
-  --color-card: hsl(var(--card));
-  --color-card-foreground: hsl(var(--card-foreground));
-  --color-card-border: hsl(var(--card-border));
 
   --color-primary: hsl(var(--primary));
   --color-primary-foreground: hsl(var(--primary-foreground));
@@ -31,48 +26,42 @@
 
   --font-sans: var(--app-font-sans);
   --font-display: var(--app-font-display);
-
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
+  --font-stencil: var(--app-font-stencil);
+  
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
 }
 
 :root {
-  /* Clean, crisp off-white background */
-  --background: 0 0% 98%;
-  /* Deep charcoal/navy for text */
-  --foreground: 222 47% 11%;
+  /* Gritty Black */
+  --background: 0 0% 8%;
+  --foreground: 0 0% 95%;
   
-  --border: 214 32% 91%;
-  --input: 214 32% 91%;
-  /* Warm muted brass/clay accent */
-  --ring: 25 25% 45%;
+  --border: 0 0% 25%;
+  --input: 0 0% 15%;
+  --ring: 351 85% 42%;
 
-  --card: 0 0% 100%;
-  --card-foreground: 222 47% 11%;
-  --card-border: 214 32% 91%;
-
-  /* Muted Brass / Clay */
-  --primary: 25 25% 45%;
+  /* Union Jack Red (Distressed) */
+  --primary: 351 85% 42%;
   --primary-foreground: 0 0% 100%;
 
-  /* Deep Slate / Forest tone */
-  --secondary: 222 47% 11%;
-  --secondary-foreground: 0 0% 98%;
+  /* Union Jack Blue (Distressed) */
+  --secondary: 226 73% 28%;
+  --secondary-foreground: 0 0% 100%;
 
-  --muted: 210 40% 96%;
-  --muted-foreground: 215 16% 47%;
+  --muted: 0 0% 12%;
+  --muted-foreground: 0 0% 75%;
 
-  /* Subtle Warm Accent */
-  --accent: 30 20% 94%;
-  --accent-foreground: 222 47% 11%;
+  /* Dirty Tape Yellow */
+  --accent: 54 100% 50%;
+  --accent-foreground: 0 0% 0%;
 
-  --app-font-sans: 'Plus Jakarta Sans', sans-serif;
-  --app-font-display: 'Playfair Display', serif;
-  --radius: 0px; /* Sharp, professional edges */
+  --app-font-sans: 'Space Grotesk', monospace, sans-serif;
+  --app-font-display: 'Anton', sans-serif;
+  --app-font-stencil: 'Special Elite', monospace;
+  --radius: 0px;
 }
 
 @layer base {
@@ -80,13 +69,184 @@
     @apply border-border;
   }
   body {
-    @apply font-sans antialiased bg-background text-foreground;
+    @apply font-sans antialiased bg-background text-foreground overflow-x-hidden;
   }
   h1, h2, h3, h4, h5, h6 {
-    @apply font-display tracking-tight;
+    @apply font-display tracking-widest uppercase;
   }
 }
 
-html {
-  scroll-behavior: smooth;
+/* Xerox grain - heavily distressed photocopy look */
+.bg-xerox {
+  position: relative;
+}
+.bg-xerox::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  mix-blend-mode: multiply;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0, 0 0 0 0 0, 0 0 0 0 0, 0 0 0 1 0' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Anarchy Motif Background */
+.bg-anarchy {
+  background-image: radial-gradient(hsl(var(--primary)) 2px, transparent 2px);
+  background-size: 30px 30px;
+  background-position: 0 0, 15px 15px;
+}
+
+/* Glitch hovers */
+@keyframes glitch-anim {
+  0% { transform: translate(0) }
+  20% { transform: translate(-4px, 4px) }
+  40% { transform: translate(-4px, -4px) }
+  60% { transform: translate(4px, 4px) }
+  80% { transform: translate(4px, -4px) }
+  100% { transform: translate(0) }
+}
+.glitch-hover:hover {
+  animation: glitch-anim 0.1s cubic-bezier(.25, .46, .45, .94) both infinite;
+  color: hsl(var(--primary));
+  text-shadow: 3px 0 hsl(var(--secondary)), -3px 0 hsl(var(--accent));
+  background-color: #000;
+}
+
+.glitch-text {
+  position: relative;
+  display: inline-block;
+}
+.glitch-text::before, .glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.9;
+  pointer-events: none;
+}
+.glitch-text::before {
+  color: hsl(var(--primary));
+  z-index: -1;
+  animation: glitch-anim 0.2s cubic-bezier(.25, .46, .45, .94) both infinite;
+  clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+  transform: translate(-5px, 3px);
+}
+.glitch-text::after {
+  color: hsl(var(--secondary));
+  z-index: -2;
+  animation: glitch-anim 0.3s cubic-bezier(.25, .46, .45, .94) both infinite reverse;
+  clip-path: polygon(0 65%, 100% 30%, 100% 100%, 0 100%);
+  transform: translate(5px, -3px);
+}
+
+.torn-edge {
+  clip-path: polygon(2% 1%, 100% 0%, 96% 99%, 0% 97%);
+}
+.torn-edge-alt {
+  clip-path: polygon(0% 3%, 98% 1%, 100% 96%, 3% 100%);
+}
+
+.gaffer-tape {
+  position: absolute;
+  background-color: #1a1a1a;
+  background-image: repeating-linear-gradient(45deg, transparent, transparent 2px, rgba(255,255,255,0.05) 2px, rgba(255,255,255,0.05) 4px);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.8), inset 0 0 5px rgba(0,0,0,0.5);
+  height: 45px;
+  width: 160px;
+  z-index: 20;
+  border-radius: 1px;
+  border: 1px solid #000;
+}
+.gaffer-tape::after {
+  content: "";
+  position: absolute;
+  top: 0; left: -5px; right: -5px; bottom: 0;
+  background: inherit;
+  clip-path: polygon(10% 0, 100% 5%, 90% 100%, 0 95%);
+  z-index: -1;
+}
+
+.tape-yellow {
+  background-color: hsl(var(--accent));
+  color: #000;
+  font-family: 'Permanent Marker', cursive;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-transform: uppercase;
+  border: 2px solid #000;
+}
+
+/* Halftone/punk image treatment */
+.punk-img {
+  filter: grayscale(100%) contrast(200%) brightness(80%);
+  mix-blend-mode: hard-light;
+  opacity: 0.95;
+}
+.punk-img-container {
+  background-color: hsl(var(--primary));
+  position: relative;
+  border: 8px solid #000;
+}
+
+.punk-img-container.blue {
+  background-color: hsl(var(--secondary));
+}
+
+.punk-border {
+  border: 6px solid #000;
+  box-shadow: 12px 12px 0px rgba(0,0,0,0.8);
+  transition: all 0.1s ease;
+  background: #fff;
+}
+.punk-border:hover {
+  transform: translate(-3px, -3px) rotate(1deg);
+  box-shadow: 16px 16px 0px hsl(var(--primary));
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee {
+  display: flex;
+  width: 200%;
+  animation: marquee 10s linear infinite;
+}
+.marquee-content {
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+}
+
+/* Ransom Note Typography Classes */
+.ransom-0 { font-family: 'Anton', sans-serif; background: #fff; color: #000; padding: 2px 6px; display: inline-block; transform: rotate(-4deg); border: 2px solid #000; box-shadow: 2px 2px 0 #000; margin: 2px; }
+.ransom-1 { font-family: 'Special Elite', monospace; background: hsl(var(--primary)); color: #fff; padding: 4px 8px; display: inline-block; transform: rotate(6deg); border: 1px solid #000; margin: 2px; }
+.ransom-2 { font-family: 'Bebas Neue', sans-serif; background: #000; color: #fff; padding: 2px 4px; display: inline-block; transform: rotate(-2deg); margin: 2px; }
+.ransom-3 { font-family: 'Permanent Marker', cursive; background: hsl(var(--accent)); color: #000; padding: 2px 8px; display: inline-block; transform: rotate(7deg); border-bottom: 3px solid #000; margin: 2px; }
+.ransom-4 { font-family: 'Space Grotesk', sans-serif; font-weight: 700; background: hsl(var(--secondary)); color: #fff; padding: 2px 5px; border: 2px solid #000; display: inline-block; transform: rotate(-6deg); margin: 2px; }
+
+.safety-pin {
+  position: absolute;
+  width: 60px;
+  height: 20px;
+  border: 4px solid #aaa;
+  border-radius: 10px 20px 20px 10px;
+  background: transparent;
+  box-shadow: 2px 2px 0 rgba(0,0,0,0.5), inset 1px 1px 0 #fff;
+  z-index: 30;
+}
+.safety-pin::after {
+  content: "";
+  position: absolute;
+  right: -5px; top: -5px;
+  width: 15px; height: 15px;
+  border-radius: 50%;
+  border: 4px solid #aaa;
+  background: #fff;
 }
